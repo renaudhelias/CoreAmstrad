@@ -2325,8 +2325,8 @@ leds8_debug(7 downto 0)<=conv_std_logic_vector(crtc0_state,8);
 				
 				--https://www.cpcwiki.eu/index.php/CRTC#CRTC_Differences
 				--CRTC0 Bits 3..0 define Horizontal Sync Width. If 0 is programmed, no HSYNC is generated (and therefore, no interrupts).
-				if (CRTC_TYPE='0' and ((frame_oddEven='1' and hCC = halfR0)
-				or (frame_oddEven='0' and hCC+1=R2Hsyncpos)) and R3Hwidth/=x"0")
+				if (CRTC_TYPE='0' and (((frame_oddEven='1' and hCC = halfR0)
+				or (frame_oddEven='0' and hCC+1=R2Hsyncpos)) and R3Hwidth/=x"0"))
 				
 				or
 				

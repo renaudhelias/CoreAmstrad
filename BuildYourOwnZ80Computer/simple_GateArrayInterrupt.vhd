@@ -2326,7 +2326,7 @@ leds8_debug(7 downto 0)<=conv_std_logic_vector(crtc0_state,8);
 				--https://www.cpcwiki.eu/index.php/CRTC#CRTC_Differences
 				--CRTC0 Bits 3..0 define Horizontal Sync Width. If 0 is programmed, no HSYNC is generated (and therefore, no interrupts).
 				if (CRTC_TYPE='0' and (((frame_oddEven='1' and hCC = halfR0)
-				or (frame_oddEven='0' and hCC+1=R2Hsyncpos)) and R3Hwidth/=x"0"))
+				or (frame_oddEven='0' and hCC+1=R2Hsyncpos))) and R3Hwidth/=x"0")
 				
 				or
 				
@@ -2830,10 +2830,11 @@ when STATE_INC_LINE_7 =>
 
 				-- deja fait avant => mais pas correctement
 		-- and R3Vwidth/=x"0" ecole first scroll hurt 1 line at top
+-- capture used VSYNC widths (freeze state machine)
 		if not(
-				R3Vwidth=x"8"
-				or R3Vwidth=x"0" --it's 16 here
-				--or R3Vwidth=x"1" --Logon run book 
+				R3Vwidth=x"8" -- default value, for all games
+				or R3Vwidth=x"0" --CRCT0 : it's 0 here
+--				or R3Vwidth=x"1" --Logon run do not freeze, so it not here the problem
 				)
 				and etat_vsync=DO_VSYNC then -- NO MORE Lognn's run --and R3Vwidth/=x"0" then -- and R3Vwidth/=x"0"
 			etat_vsync:=DO_NOTHING;

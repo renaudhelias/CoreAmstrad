@@ -2833,7 +2833,7 @@ when STATE_INC_LINE_7 =>
 		if not(
 				R3Vwidth=x"8"
 				or R3Vwidth=x"0" --it's 16 here
-				or R3Vwidth=x"1" --Logon run book 
+				--or R3Vwidth=x"1" --Logon run book 
 				)
 				and etat_vsync=DO_VSYNC then -- NO MORE Lognn's run --and R3Vwidth/=x"0" then -- and R3Vwidth/=x"0"
 			etat_vsync:=DO_NOTHING;
